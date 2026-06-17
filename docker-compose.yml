@@ -1,0 +1,41 @@
+version: "3.9"
+services:
+  api:
+    build: ./backend
+    container_name: trading-api
+    ports:
+      - "8001:8001"
+    depends_on:
+      - vector-db
+      - db
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/trading
+
+  vector-db:
+    image: chromadb/chroma:latest
+    container_name: vector-db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./chroma_data:/chroma_data
+
+  db:
+    image: postgres:15
+    container_name: trading-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: trading
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api

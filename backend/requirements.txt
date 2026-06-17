@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+yfinance
+pandas
+matplotlib
+chromadb
+sqlalchemy
+psycopg2-binary
+python-jose
+passlib[bcrypt]
+python-multipart
